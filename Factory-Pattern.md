@@ -1,4 +1,5 @@
 Welcome to the DesignPattern wiki!
+
 public class FactoryPattern {
     /**
      * 普通工厂模式的测试
@@ -69,6 +70,7 @@ class SendFactory{
 interface Provider{
     public Sender produce();
 }
+
 class MailSendFactory implements Provider{
     @Override
     public Sender produce(){
