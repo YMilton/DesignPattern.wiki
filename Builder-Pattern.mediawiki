@@ -1,0 +1,93 @@
+public class BuilderPattern {
+    @Test
+    public void testPetBuilder(){
+        Pet.Builder builder = new Pet.Builder();
+        Pet pet = builder.withAnimal(new Animal()).withPetName("DOG").withOwnerName("Marco").build();
+        System.out.println(pet);
+    }
+
+    @Test
+    public void testBuilder(){
+        Builder builder = new Builder();
+        builder.produceMailSender(8);
+        builder.produceSmsSender(6);
+        builder.sendList();
+    }
+}
+
+/**
+ *  建造者模式将很多功能集成到一个类里，这个类可以创造出比较复杂的东西。所以与工程模式的区别就是：
+ *  工厂模式关注的是创建单个产品，而建造者模式则关注创建符合对象，多个部分。
+ */
+class Builder{
+    private List<Sender> list = new ArrayList<Sender>();
+
+    public void produceMailSender(int count) {
+        for(int i=0; i<count; i++){
+            list.add(new MailSender());
+        }
+    }
+
+    public void produceSmsSender(int count) {
+        for(int i=0; i<count; i++) {
+            list.add(new SmsSender());
+        }
+    }
+
+    public void sendList(){
+        for(Sender s: list){
+            s.send();
+        }
+    }
+}
+
+class Pet{
+    public static class Builder{
+        private Animal animal;
+        private String petName;
+        private String ownerName;
+
+        public Builder withAnimal(Animal animal){
+            this.animal = animal;
+            return this;
+        }
+
+        public Builder withPetName(String petName){
+            this.petName = petName;
+            return this;
+        }
+
+        public Builder withOwnerName(String ownerName){
+            this.ownerName = ownerName;
+            return this;
+        }
+
+        public Pet build(){
+            if(animal==null || petName==null || ownerName==null){
+                throw new IllegalStateException("Cannot create Pet!");
+            }
+            return new Pet(animal, petName, ownerName);
+        }
+    }
+
+    private Animal animal;
+    private String petName;
+    private String ownerName;
+
+    public Pet(Animal animal, String petName, String ownerName) {
+        this.animal = animal;
+        this.petName = petName;
+        this.ownerName = ownerName;
+    }
+
+    @Override
+    public String toString() {
+        return "Pet{" +
+                "animal=" + animal +
+                ", petName='" + petName + '\'' +
+                ", ownerName='" + ownerName + '\'' +
+                '}';
+    }
+}
+
+class Animal{ }
