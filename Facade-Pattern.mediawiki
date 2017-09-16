@@ -1,0 +1,80 @@
+/**
+ * 外观模式是为了解决类与类之家的依赖关系的，而外观模式就是将他们的关系放在一个Facade类中，
+ * 降低了类类之间的耦合度，该模式中没有涉及到接口
+ */
+public class FacadePattern {
+    @Test
+    public void testFacade() throws InterruptedException {
+        Computer computer = new Computer();
+        computer.startup();
+        System.out.println("==================================");
+        computer.shutdown();
+    }
+}
+
+class CPU{
+    public void startup(){
+        System.out.println("CPU startup!");
+    }
+    public void shutdown(){
+        System.out.println("CPU shutdown!");
+    }
+}
+
+class Memory{
+    public void startup(){
+        System.out.println("Memory startup!");
+    }
+    public void shutdown(){
+        System.out.println("Memory shutdown!");
+    }
+}
+
+class Disk{
+    public void startup(){
+        System.out.println("Disk startup!");
+    }
+    public void shutdown(){
+        System.out.println("Disk shutdown!");
+    }
+}
+
+class Computer{
+    private CPU cpu;
+    private Memory memory;
+    private Disk disk;
+    public Computer(){
+        cpu = new CPU();
+        memory = new Memory();
+        disk = new Disk();
+    }
+    public void startup(){
+        System.out.println("begin to startup ...");
+        sleep(2000L);
+        cpu.startup();
+        sleep(1000L);
+        memory.startup();
+        sleep(1000L);
+        disk.startup();
+        sleep(1000L);
+        System.out.println("startup my computer completely!");
+    }
+    public void shutdown(){
+        System.out.println("begin to shutdown ...");
+        sleep(2000L);
+        cpu.shutdown();
+        sleep(1000L);
+        memory.shutdown();
+        sleep(1000L);
+        disk.shutdown();
+        sleep(1000L);
+        System.out.println("shutdown my computer completely!");
+    }
+    public void sleep(long time){
+        try {
+            Thread.sleep(time);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
